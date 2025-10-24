@@ -13,6 +13,7 @@ from langgraph.types import Command
 from langgraph.prebuilt.tool_node import ToolNode
 from copilotkit import CopilotKitState
 from langgraph.checkpoint.memory import InMemorySaver
+from model import llm_model
 
 class AgentState(CopilotKitState):
     """
@@ -56,7 +57,7 @@ async def chat_node(state: AgentState, config: RunnableConfig) -> Command[Litera
     """
 
     # 1. Define the model
-    model = ChatOpenAI(model="gpt-4o")
+    model = llm_model # ChatOpenAI(model="gpt-4o")
 
     # 2. Bind the tools to the model
     model_with_tools = model.bind_tools(
